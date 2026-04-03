@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="">
+        <p>Query Form</p>
+        Name:
+        <input type="text" id="name" placeholder="Enter name"><br>
+        Email:
+        <input type="email" name="" id="email" placeholder="Enter email"><br>
+        Book Query:
+        <input type="text" name="" id="query" placeholder="Enter Query"><br>
+        <button type="submit" id="btn">Submit</button>
+    </form>
+    <script>
+        const btn=document.getElementById("btn")
+        btn.addEventListener("click",()=>{
+            const name=document.getElementById("name").value
+            const email=document.getElementById("email").value
+            const query=document.getElementById("query").value
+
+            //validation
+            const nameReg=/^[A-Za-z]+$/
+            const emailReg=/[^\s@]+@[^\s@]+\.[^\s@]/
+
+            if(!nameReg.test(name)){
+                alert("Enter name")
+            }if(!emailReg.test(email)){
+                alert("Enter email")
+            }if(query.length<5){
+                alert("Enter name")
+            }else{
+                alert("Successful")
+            }
+        })
+    </script>
+</body>
+</html>
